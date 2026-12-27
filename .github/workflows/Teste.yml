@@ -1,0 +1,13 @@
+name: testar
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip aero-0.1.1.smod -d aero
+      - run: |
+          git clone https://github.com/OlaHulleberg/create-sunrise cs
+          git -C cs checkout 9951f1cf~1
+      - run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev 814d486a73389a36d02a4e5b1e04e43edd13a439 cargo-sunrise-mod
+      - run: cd aero && cargo sunrise-mod check --with ../cs/create
